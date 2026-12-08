@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>물음표노트 — 학습 상담 챗봇 웹 서비스</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0bd9f38f4fd591b8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF90E8',
+        'on-primary': '#000000',
+        'primary-container': '#FFC900',
+        'on-primary-container': '#000000',
+        'secondary': '#90A8ED',
+        'on-secondary': '#000000',
+        'secondary-container': '#F4F4F0',
+        'on-secondary-container': '#000000',
+        'accent': '#FFC900',
+        'link': '#00457C',
+        'error': '#DC341E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFE5E1',
+        'on-error-container': '#7A1609',
+        'background': '#FFFFFF',
+        'on-background': '#000000',
+        'surface': '#F4F4F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F4F0',
+        'surface-container': '#F0F0F0',
+        'surface-container-high': '#E4E4DF',
+        'on-surface': '#000000',
+        'on-surface-variant': '#242423',
+        'outline': '#242423',
+        'outline-variant': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '0px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'title': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'body': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'label': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    @font-face {
+        font-family: 'Heejoy';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Thin.woff2') format('woff2');
+        font-weight: 100;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Heejoy';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraLight.woff2') format('woff2');
+        font-weight: 200;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Heejoy';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Light.woff2') format('woff2');
+        font-weight: 300;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Heejoy';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Heejoy';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Heejoy';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-SemiBold.woff2') format('woff2');
+        font-weight: 600;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Heejoy';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Heejoy';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraBold.woff2') format('woff2');
+        font-weight: 800;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Heejoy';
+        src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Black.woff2') format('woff2');
+        font-weight: 900;
+        font-display: swap;
+    }
+
+    /*
+     * From Uiverse.io by arthur_6104 - https://uiverse.io/arthur_6104/lovely-zebra-28
+     * MIT License, Copyright (c) arthur_6104 (Arthur Feltz)
+     */
+    .minecraft-box-button {
+      display: inline-block;
+      cursor: pointer;
+      border: 4px solid #000000;
+      background-color: #808080;
+      padding-bottom: 10px;
+      transition: 0.1s ease-in-out;
+      user-select: none;
+      text-decoration: none;
+    }
+    .minecraft-box-button .minecraft-button-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: #dddddd;
+      border: 4px solid #ffffff;
+      padding: 4px 12px;
+      color: #000000;
+    }
+    .minecraft-box-button .minecraft-button-inner .minecraft-button-label {
+      font-size: 1.2em;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .minecraft-box-button:active {
+      padding-bottom: 0;
+      margin-bottom: 10px;
+      transform: translateY(10px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="w-full border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <a href="../landing/LandingPage.html" class="inline-flex items-center gap-2.5 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          </span>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">물음표노트</span>
+        </a>
+
+        <nav aria-label="주요 메뉴" class="hidden md:flex items-center gap-2">
+          <a href="../landing/LandingPage.html" aria-current="page" class="px-3.5 py-1.5 rounded bg-accent text-on-surface border border-outline-variant font-body text-label-lg" data-design-text-token="label-lg">홈</a>
+          <a href="../chatbot/ChatbotInterface.html" class="px-3.5 py-1.5 rounded font-body text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">챗봇상담</a>
+          <a href="../account/AccountManagementPage.html" class="px-3.5 py-1.5 rounded font-body text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">회원정보 관리</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../login/LoginPage.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-lg">로그인</span>
+          </a>
+          <a href="../register/RegistrationPage.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary border border-outline-variant font-body text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-lg">회원가입</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content: Gumroad-inspired Color-Blocked Hero + Sharp Offset-Shadow Cards -->
+    <main class="flex-1 flex flex-col">
+      <!-- Electric Yellow Hero Band -->
+      <section class="w-full bg-accent border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-6 py-16 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Column: Service Name, Introduction & Primary Actions -->
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-on-surface" aria-hidden="true">school</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">1:1 학습 상담 챗봇 서비스</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance break-keep" style="font-family: &#39;Heejoy&#39;, sans-serif;">막히는 순간, 질문으로 길을 찾는 학습 상담</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface max-w-prose text-pretty">
+              물음표노트는 혼자 공부하며 마주치는 개념의 벽과 학습 계획의 고민을 대화로 풀어가는 웹 기반 학습 상담 챗봇입니다. 궁금한 내용을 편하게 입력하면 눈높이에 맞춘 답변으로 다음 단계를 안내해 드립니다.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- From Uiverse.io by arthur_6104 - https://uiverse.io/arthur_6104/lovely-zebra-28 (MIT License, Copyright (c) arthur_6104 (Arthur Feltz)) -->
+              <a href="../chatbot/ChatbotInterface.html" class="minecraft-box-button focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span class="minecraft-button-inner">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+                  <span class="minecraft-button-label font-body">학습 상담 시작하기</span>
+                </span>
+              </a>
+
+              <a href="../login/LoginPage.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span data-design-text-token="label-lg">기존 계정 로그인</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Gumroad-style Sharp Featured Card with 4px Hard Offset Shadow -->
+          <div class="lg:col-span-6">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-[4px_4px_0px_0px_#000000] overflow-hidden">
+              <!-- Periwinkle Header Strip -->
+              <div class="bg-secondary border-b border-outline-variant px-5 py-3 flex items-center justify-between gap-4">
+                <span class="font-body text-label-sm text-on-secondary" data-design-text-token="label-sm">상담 미리보기</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">note.chat</span>
+              </div>
+
+              <div class="p-5 flex flex-col gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHlrIA04i2WOup6Djn7YWd4e-bMe-Jh4tDf6okcSKjoBjJqql2JFKiNJWMeGL-SmSF5Mx_j8-GdKje46bkr7Q4TwAKI532WuG4egzYpSJ0YPvCFu92pAzG57OyhKNya6dksUTY_P4TCOw5ZxYiOHhnJMDYRkE2Xj4jL85M4AfeOrpoLGzTpIo1NuhFelxK1SRYfiqVmAae95VsPS_da40pm5LrkB_-LBMpL-ihQAqgl8LuP10-jXnEeDFrg7-s9A" alt="차분한 서재 책상 위의 열린 노트와 학습 상담을 상징하는 일러스트" class="w-full h-64 object-cover border border-outline-variant" data-stitch-original-src="d423194f06a7c593===../../images/landing_study_mentor.jpg">
+
+                <div class="bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-body text-label-sm text-on-surface" data-design-text-token="label-sm">실제 대화 예시</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Q&amp;A</span>
+                  </div>
+                  <div class="flex flex-col gap-2.5">
+                    <div class="self-end bg-primary text-on-primary border border-outline-variant px-3.5 py-2 max-w-md">
+                      <p class="font-body text-body-md" data-design-text-token="body-md">자료구조에서 스택과 큐의 핵심 차이가 헷갈려요.</p>
+                    </div>
+                    <div class="self-start bg-surface-container-lowest border border-outline-variant text-on-surface px-3.5 py-2 max-w-md">
+                      <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">스택은 마지막에 넣은 것이 먼저 나오는 책 더미, 큐는 먼저 줄 선 사람이 먼저 들어가는 대기열로 생각하면 쉽습니다.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Off-White Band: Two Sharp Offset-Shadow Capability Cards -->
+      <section class="max-w-6xl mx-auto px-6 py-16 w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-[4px_4px_0px_0px_#000000] p-8 flex flex-col justify-between gap-6 h-full">
+          <div class="flex flex-col gap-3">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-primary border border-outline-variant text-on-primary font-body text-label-sm" data-design-text-token="label-sm">학습 상담 챗봇</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">질문하고 바로 이해하는 1:1 대화</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              개념 설명부터 학습 순서 정리까지, 궁금한 점을 입력하면 대화 흐름 속에서 차근차근 답변을 확인할 수 있습니다.
+            </p>
+          </div>
+          <div>
+            <a href="../chatbot/ChatbotInterface.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-accent text-on-primary border border-outline-variant font-body text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90" data-design-text-token="label-lg">
+              <span>챗봇 화면 열기</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-[4px_4px_0px_0px_#000000] p-8 flex flex-col justify-between gap-6 h-full">
+          <div class="flex flex-col gap-3">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-secondary border border-outline-variant text-on-secondary font-body text-label-sm" data-design-text-token="label-sm">계정 및 프로필</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">간편한 가입과 투명한 계정 관리</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              회원가입과 로그인으로 내 학습 정보를 관리하고, 필요할 때 언제든 계정 정보를 수정하거나 삭제할 수 있습니다.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="../register/RegistrationPage.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary border border-outline-variant font-body text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90" data-design-text-token="label-lg">
+              <span>새 계정 만들기</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../account/AccountManagementPage.html" class="font-body text-label-lg text-on-surface underline hover:text-link" data-design-text-token="label-lg">계정 관리</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4">
+        <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">© 2026 물음표노트. 학습 상담 챗봇 웹 서비스.</p>
+        <div class="flex items-center gap-6">
+          <a href="../chatbot/ChatbotInterface.html" class="font-body text-label-sm text-on-surface underline hover:text-link" data-design-text-token="label-sm">챗봇 상담</a>
+          <a href="../account/AccountManagementPage.html" class="font-body text-label-sm text-on-surface underline hover:text-link" data-design-text-token="label-sm">계정 관리</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

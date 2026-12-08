@@ -1,0 +1,6 @@
+{
+  "name": "물음표노트",
+  "description": "질문이 쌓일수록 선명해지는 나만의 학습 노트 — 1:1 학습 상담 챗봇 웹 서비스",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

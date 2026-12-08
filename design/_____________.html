@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>계정 관리 — 물음표노트</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0bd9f38f4fd591b8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF90E8',
+        'on-primary': '#000000',
+        'primary-container': '#FFC900',
+        'on-primary-container': '#000000',
+        'secondary': '#90A8ED',
+        'on-secondary': '#000000',
+        'secondary-container': '#F4F4F0',
+        'on-secondary-container': '#000000',
+        'accent': '#FFC900',
+        'link': '#00457C',
+        'error': '#DC341E',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFE5E1',
+        'on-error-container': '#7A1609',
+        'background': '#FFFFFF',
+        'on-background': '#000000',
+        'surface': '#F4F4F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F4F0',
+        'surface-container': '#F0F0F0',
+        'surface-container-high': '#E4E4DF',
+        'on-surface': '#000000',
+        'on-surface-variant': '#242423',
+        'outline': '#242423',
+        'outline-variant': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '0px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'title': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'body': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'label': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="w-full border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <a href="../landing/LandingPage.html" class="inline-flex items-center gap-2.5 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          </span>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">물음표노트</span>
+        </a>
+
+        <nav aria-label="서비스 이동" class="flex items-center gap-2">
+          <a href="../landing/LandingPage.html" class="px-3.5 py-1.5 rounded font-body text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">홈</a>
+          <a href="../chatbot/ChatbotInterface.html" class="px-3.5 py-1.5 rounded font-body text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">챗봇상담</a>
+          <a href="../account/AccountManagementPage.html" aria-current="page" class="px-3.5 py-1.5 rounded bg-accent text-on-surface border border-outline-variant font-body text-label-lg" data-design-text-token="label-lg">회원정보 관리</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Account Management Content: Gumroad-style 2-Column Settings Layout -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-12 flex flex-col gap-8">
+      <!-- Page Title -->
+      <div class="flex flex-col gap-1 pb-4 border-b border-outline-variant">
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">계정 관리</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          등록된 계정 정보를 확인하고 수정하거나 계정을 삭제할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Account Information Display Area -->
+        <section aria-label="현재 계정 정보" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md shadow-[4px_4px_0px_0px_#000000] overflow-hidden flex flex-col">
+          <div class="bg-secondary border-b border-outline-variant px-6 py-4 flex items-center justify-between gap-2">
+            <span class="font-body text-label-sm text-on-secondary" data-design-text-token="label-sm">현재 계정 정보</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-accent border border-outline-variant font-body text-label-sm text-on-primary-container" data-design-text-token="label-sm">활성</span>
+          </div>
+
+          <div class="p-6 flex flex-col gap-5">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-full bg-primary border border-outline-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[28px] text-on-primary" aria-hidden="true">person</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h2 class="font-body text-title-md text-on-surface" data-design-text-token="title-md">김서연</h2>
+                <p class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">seoyeon.kim@baeum.kr</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-outline-variant flex items-center justify-between gap-2">
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">가입일</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">2026.09.14</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Account Editing + Destructive Action -->
+        <div class="lg:col-span-8 flex flex-col gap-8">
+          <!-- Account Information Editing Area -->
+          <section aria-label="계정 정보 수정" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-[4px_4px_0px_0px_#000000] p-8 flex flex-col gap-6">
+            <header class="flex flex-col gap-1">
+              <h2 class="font-body text-title-md text-on-surface" data-design-text-token="title-md">계정 정보 수정</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                이름과 이메일, 학습 관심 분야를 변경한 뒤 저장 버튼을 눌러 반영하세요.
+              </p>
+            </header>
+
+            <form id="account-edit-form" class="flex flex-col gap-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">이름</span>
+                  <input type="text" value="김서연" class="w-full h-12 px-4 rounded bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+                </label>
+
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                  <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">이메일 주소</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+                    <input type="email" value="seoyeon.kim@baeum.kr" inputmode="email" class="w-full h-12 pl-10 pr-4 rounded bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+                  </div>
+                </label>
+              </div>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">주요 학습 목표</span>
+                <input type="text" value="파이썬 웹 백엔드 기초 및 자료구조 복습" class="w-full h-12 px-4 rounded bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+              </label>
+
+              <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-4">
+                <span id="save-status" class="font-body text-label-sm text-on-surface hidden" role="status" data-design-text-token="label-sm">변경사항이 저장되었습니다.</span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="ml-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-primary text-on-primary border border-outline-variant shadow-[4px_4px_0px_0px_#000000] font-body text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                  <span data-design-text-token="label-lg">변경사항 저장</span>
+                </button>
+              </footer>
+            </form>
+          </section>
+
+          <!-- Destructive Action: Delete Account Area -->
+          <section aria-label="계정 삭제" data-component-id="card-danger" data-component-type="card" data-component-variant="danger" class="bg-error-container border border-outline-variant rounded-md shadow-[4px_4px_0px_0px_#000000] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2 text-on-error-container">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+                <h2 class="font-body text-title-md text-on-error-container" data-design-text-token="title-md">계정 삭제</h2>
+              </div>
+              <p class="font-body text-body-md text-on-error-container text-pretty" data-design-text-token="body-md">
+                계정을 삭제하면 모든 학습 상담 기록과 계정 정보가 영구적으로 삭제되며 복구할 수 없습니다.
+              </p>
+            </div>
+
+            <button id="delete-account-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-error text-on-error border border-outline-variant shadow-[4px_4px_0px_0px_#000000] font-body text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
+              <span data-design-text-token="label-lg">계정 삭제</span>
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('account-edit-form');
+      const status = document.getElementById('save-status');
+      if (form && status) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          status.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
